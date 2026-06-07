@@ -16,6 +16,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { CallProtectedButton } from "@/app/call-protected-button";
 import { readConfig } from "@/lib/config";
 import { getRedirectUri } from "@/lib/config";
 import {
@@ -147,6 +148,8 @@ function Tokens({ tokens }: { tokens: TokenResponse }) {
 
       <TokenBlock label="id_token" token={tokens.id_token} />
       <TokenBlock label="access_token" token={tokens.access_token} />
+
+      <CallProtectedButton accessToken={tokens.access_token} />
 
       <Link
         href="/"
